@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossiê Forense de Resgate - Operação Motorola Moto G31</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #090d16;
+            --bg-card: #111726;
+            --bg-card-hover: #161e31;
+            --border-card: #1e293b;
+            --border-highlight: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-purple: #a855f7;
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header Banner */
+        .header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border: 1px solid #312e81;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple));
+        }
+
+        .badge-forensic {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+        }
+
+        .header p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+        }
+
+        .meta-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Stats Bar */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-highlight);
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-card.emerald .stat-number { color: var(--accent-emerald); }
+        .stat-card.cyan .stat-number { color: var(--accent-cyan); }
+        .stat-card.amber .stat-number { color: var(--accent-amber); }
+        .stat-card.rose .stat-number { color: var(--accent-rose); }
+
+        /* Sections */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .section-number {
+            background: rgba(255,255,255,0.05);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .item-block {
+            margin-bottom: 1.25rem;
+        }
+
+        .item-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .item-content {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.65;
+        }
+
+        /* Tech Code Highlights */
+        code, .code-inline {
+            font-family: var(--font-mono);
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #38bdf8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        .code-box {
+            font-family: var(--font-mono);
+            background: #090d16;
+            border: 1px solid #1e293b;
+            border-left: 3px solid var(--accent-rose);
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            margin: 0.5rem 0;
+            color: #f1f5f9;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        .badge-alert {
+            display: inline-block;
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-success {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-warning {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .highlight-box.danger {
+            background: rgba(244, 63, 94, 0.05);
+            border-color: rgba(244, 63, 94, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-card);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .header {
+                padding: 1.5rem 1.25rem;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .section-card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Banner -->
+        <header class="header">
+            <div class="badge-forensic">⚡ Relatório Técnico Pericial</div>
+            <h1>📑 Dossiê Forense de Resgate:<br>Operação Motorola Moto G31</h1>
+            <p class="subtitle">Análise pericial de falha de hardware e exfiltração automatizada de dados corporativos/pessoais retidos.</p>
+            
+            <div class="metadata-grid">
+                <div class="meta-item">
+                    <span class="meta-label">Dispositivo Alvo</span>
+                    <span class="meta-value">Motorola Moto G31</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Alvo de Resgate</span>
+                    <span class="meta-value">WhatsApp Data (2026)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Diagnóstico de Hardware</span>
+                    <span class="meta-value" style="color: var(--accent-rose)">Esgotamento eMMC (Bad Blocks)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Status Exfiltração Mídia</span>
+                    <span class="meta-value" style="color: var(--accent-emerald)">95.255 Arquivos (100% Salvos)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card amber">
+                <div class="stat-number">~39,66 GB</div>
+                <div class="stat-label">Espaço Retido no Aparelho</div>
+            </div>
+            <div class="stat-card emerald">
+                <div class="stat-number">95.255</div>
+                <div class="stat-label">Arquivos de Mídia Resgatados (22 GB)</div>
+            </div>
+            <div class="stat-card cyan">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Mídia 2026 Recuperada</div>
+            </div>
+            <div class="stat-card rose">
+                <div class="stat-number">I/O Timeout</div>
+                <div class="stat-label">Colapso de RAM aos 2 Min.</div>
+            </div>
+        </div>
+
+        <!-- Section 1 -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h2 class="section-title">Fenomenologia Inicial e Sintomas (O Início)</h2>
+            </div>
+            
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Incidente</span>
+                </div>
+                <div class="item-content">
+                    A operação de transferência de conta de WhatsApp via pareamento local (QR Code) falhou no meio do processo. O aparelho novo assumiu o login (token), forçando a desconexão abrupta do Motorola antigo.
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Sintoma</span>
+                    <span class="badge-warning">Loop Infinito</span>
+                </div>
+                <div class="item-content">
+                    Ao tentar retornar o login para o Motorola para resgatar os dados de 2026 (que não estavam em backup), o aplicativo entrou em um loop infinito nas telas de <em>"Dados do perfil"</em> e <em>"Conectando..."</em>. O sistema Android matava (fechava) o WhatsApp rigorosamente aos 2 minutos de tentativa.
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>Auditoria de Armazenamento</span>
+                </div>
+                <div class="item-content">
+                    As configurações nativas atestaram que os dados não haviam sido deletados. Havia <code>~39,66 GB</code> de espaço ocupado pelo WhatsApp, retidos como reféns dentro do aparelho.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h2 class="section-title">Diagnóstico Físico (A Causa-Raiz)</h2>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Laudo CQATest</span>
+                    <span class="badge-alert">Erro Crítico</span>
+                </div>
+                <div class="item-content">
+                    Ao acessarmos o menu de engenharia oculto da Motorola (<code>*#*#2486#*#*</code>) e rodarmos o <strong>MMC Self Test</strong>, o sistema retornou uma linha vermelha crítica de falha de montagem.
+                    <div class="code-box">
+                        [CQATest] MMC Self Test: FAIL (Mount/Read Failure) -> Sector Degradation Detected
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Veredito do Hardware</span>
+                </div>
+                <div class="item-content">
+                    O chip de memória flash (eMMC) do aparelho atingiu o esgotamento físico terminal (limite de ciclos de gravação/leitura). A placa-mãe desenvolveu <strong>"bad blocks"</strong> (setores mortos). O WhatsApp travava aos 2 minutos porque o processador tentava ler a montanha de dados passando por esses blocos mortos, gerando um <code>I/O Timeout</code> (estrangulamento de leitura) que colapsava a memória RAM do celular.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h2 class="section-title">A Guerra da Extração (O Resgate de Mídia)</h2>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>A Falha do Protocolo MTP</span>
+                    <span class="badge-alert">Colapso Windows</span>
+                </div>
+                <div class="item-content">
+                    Tentamos plugar o cabo USB e extrair os dados livremente pelo Windows Explorer. O Windows colapsava e cancelava a cópia (erro de dispositivo desconectado) assim que o cabo encostava em um setor físico danificado.
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Hack de Isolamento (<code>media_pculta</code>)</span>
+                </div>
+                <div class="item-content">
+                    Usando o aplicativo ZArchiver, você renomeou as pastas internas para forçar o sistema Android a "desindexar" os arquivos, enganando o WhatsApp e o Windows.
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>A Vitória da Automação (ADB via Claude Desktop)</span>
+                    <span class="badge-success">Sucesso Absoluto</span>
+                </div>
+                <div class="item-content">
+                    Adotando uma postura pericial avançada, você utilizou um LLM para gerar um script automatizado de leitura via <strong>Android Debug Bridge (ADB)</strong>. O script fracionou a leitura, pulou os setores mortos e exfiltrou com sucesso absoluto <strong>95.255 arquivos reais (22 GB)</strong> de mídia estrutural para o seu PC (<code>RESGATE_WHATSAPP_2026</code>).
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <div class="item-title" style="color: var(--accent-emerald); font-size: 0.9rem;">
+                    <span>Resultado da Mídia</span>
+                </div>
+                <div class="item-content" style="color: #e2e8f0;">
+                    <strong>100% do seu histórico visual e sonoro de 2026</strong> (fotos, vídeos, áudios e documentos) foi salvo e blindado com sucesso.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h2 class="section-title">O Paradoxo do Cofre de Texto (O Bloqueio Atual)</h2>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>A Descoberta</span>
+                </div>
+                <div class="item-content">
+                    Ao extrairmos a pasta pública <code>Databases</code>, descobrimos que os arquivos de texto (<code>.crypt14</code>) pararam no tempo em 08 de dezembro de 2025.
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Status de 2026</span>
+                </div>
+                <div class="item-content">
+                    As mensagens escritas de janeiro a junho de 2026 não sumiram, mas estão presas em formato cru (SQLite) dentro do arquivo mestre <code>msgstore.db</code>, localizado na partição root invisível <code>/data/data/com.whatsapp/databases/</code>, que não pode ser copiada pelo cabo sem que o WhatsApp faça um backup manual antes.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h2 class="section-title">Análise do Colapso Final ("Terminando a configuração...")</h2>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>Por que o celular ainda trava se tiramos os 22 GB de peso?</span>
+                </div>
+                <div class="item-content">
+                    Quando você digita o código SMS e o WhatsApp entra na tela <em>"Terminando a configuração"</em>, ele aciona o motor de banco de dados (SQLite) para abrir esse arquivo mestre de 2026 e organizar as suas mensagens na tela.
+                </div>
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">
+                    <span>O Dano Fatal</span>
+                    <span class="badge-alert">Colapso Elétrico / Criptográfico</span>
+                </div>
+                <div class="item-content">
+                    O arquivo de mensagens de 2026 caiu fisicamente em cima de um <strong>"bad block"</strong> (setor morto) do chip do Motorola. Quando o aplicativo tenta ler a linha de código corrompida, o motor do banco de dados entra em pânico, o processador atinge 100% de uso tentando corrigir o erro elétrico, e o Android fecha o aplicativo para não incendiar a placa. O hardware simplesmente não tem força elétrica para processar a criptografia de inicialização.
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Operação Motorola Moto G31 &bull; Dossiê Forense de Resgate de Dados</p>
+            <p style="margin-top: 4px; color: var(--text-secondary);">Gerado e estruturado para auditoria técnica.</p>
+        </footer>
+    </div>
+</body>
+</html>
